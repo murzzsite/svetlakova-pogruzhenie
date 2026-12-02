@@ -40,6 +40,16 @@
     });
   });
 
+  // Cookie bar
+  const cookieBar = document.getElementById('cookieBar');
+  let cookieOk = false;
+  try { cookieOk = localStorage.getItem('cookieOk') === '1'; } catch (e) {}
+  if (cookieBar && !cookieOk) cookieBar.hidden = false;
+  document.getElementById('cookieOk')?.addEventListener('click', () => {
+    try { localStorage.setItem('cookieOk', '1'); } catch (e) {}
+    cookieBar.hidden = true;
+  });
+
   // ===== FORM SUBMIT → CLOUDFLARE WORKER → TELEGRAM =====
   const form = document.getElementById('leadForm');
   form?.addEventListener('submit', async e => {
